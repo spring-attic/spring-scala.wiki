@@ -127,7 +127,7 @@ public class JavaPerson {
 		this.middleName = middleName;
 	}
 }
-````
+```
 
 Note the addition of the getter and setter at the end of the class.
 

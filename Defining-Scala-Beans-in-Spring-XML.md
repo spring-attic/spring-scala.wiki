@@ -137,6 +137,7 @@ Since this class now follows the JavaBean contract, we can now wire it up in a s
 <bean id="person" class="Person" c:firstName="John" c:lastName="Doe">
     <property name="middleName" value="de la"/>
 </bean>
+```
 
 ## Using Spring Scala
 
@@ -154,5 +155,19 @@ class Person(val firstName: String, val lastName: String) {
 }
 ```
 
+like so:
+
+```xml
+<bean id="person" class="Person" c:firstName="John" c:lastName="Doe">
+    <property name="middleName" value="de la"/>
+</bean>
+```
+
+Note the lack of `@BeanProperty` on the middle name field.
+Because the use of Spring Scala, the Spring container will support the Scala properties out of the box.
 
 # Summary
+
+In summary, the *preferred way* of wiring up Scala classes in Spring XML is to use *constructor injection* in combination with vals.
+If *property injection* is required, use *Spring Scala* to enable support for Scala setters.
+If Spring Scala cannot be used, use `@BeanProperty`.

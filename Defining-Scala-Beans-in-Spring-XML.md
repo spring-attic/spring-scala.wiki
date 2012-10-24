@@ -41,7 +41,7 @@ public class JavaPerson {
 		this.middleName = middleName;
 	}
 }
-````
+```
 
 As you can see, the Scala compiler generated "getters" for all the vals, and also a "setter" for the var `middleName`.
 

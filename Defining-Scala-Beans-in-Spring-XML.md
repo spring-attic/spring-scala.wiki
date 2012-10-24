@@ -41,7 +41,7 @@ public class JavaPerson {
 		this.middleName = middleName;
 	}
 }
-````
+```
 
 As you can see, the Scala compiler generated "getters" for all the vals, and also a "setter" for the var `middleName`.
 
@@ -70,7 +70,7 @@ You can wire up this class like so:
 Or even shorter, by using the c namespace:
 
 ```xml
-<bean id="constructor" class="org.springframework.scala.demo.beans.Person" c:firstName="John" c:lastName="Doe"/>
+<bean id="constructor" class="Person" c:firstName="John" c:lastName="Doe"/>
 ```
 
 Note that, by using constructor injection in combination with a `val`, we also made the `Person` class immutable.

@@ -11,6 +11,11 @@ Beans are defined by calling the `bean` method on the trait and passing on a fun
 In its simplest form, a functional configuration will look something like the following:
 
 ```scala
+class Person(val firstName: String, val lastName: String) {
+	var father: Person = _
+	var mother: Person = _
+}
+
 class PersonConfiguration extends FunctionalConfiguration {
     bean() {
         new Person("John", "Doe")
@@ -18,7 +23,7 @@ class PersonConfiguration extends FunctionalConfiguration {
 }
 ```
 
-This configuration will register a Person bean under a auto-generated name.
+This configuration will register a singleton Person bean under a auto-generated name.
 The preceding configuration is exactly equivalent to the following Spring XML:
 
 ```xml
@@ -57,8 +62,53 @@ object PersonConfigurationDriver extends App {
 
 ## Convenience bean registration methods
 
+As an alternative to using the bean method to register a prototype, you can also use the convenience method `prototype`.
+Like so:
+
+```scala
+class PersonConfiguration extends FunctionalConfiguration {
+    prototype("john") {
+        new Person("John", "Doe")
+    }
+}
+```
+
+In addition to `prototype`, you can use the `singleton` method to register a singleton.
+
 ## Bean references
-### BeanLookupFunction
+
+Even though we have not used it so far, the `bean()` method actually has a return value which can be captured in a variable.
+The return type of `bean()` is a `BeanLookupFunction[T]`, where `T` is the class of the bean defined.
+A `BeanLookupFunction` is essentially a Scala function that takes no parameters, and looks up the defined bean when invoked.
+You can use the return value to refer to other beans in the functional configuration, like so:
+
+```scala
+class PersonConfiguration extends FunctionalConfiguration {
+    val jack = bean() {
+        new Person("Jack", "Doe")
+    }
+
+    val jane = bean() {
+        new Person("Jane", "Doe")
+    }
+
+    val john = bean() {
+        val john = new Person("John", "Doe")
+        john.father = jack()
+        john.mother = jane()
+        john
+    }
+}
+```
+
+In the example above, we define three beans ("jack", "jane", and "john"), and capture these in three vals.
+In the bean function where "john" is defined, we set his parents by referring to the "jack" and "jane" vals.
+Because these vals are `BeanLookupFunction`s, we need to invoke the function (hence the brackets) to do a bean lookup and get the Person instances.
+
+The reason `bean()` returns a function `() => T` as opposed to just `T` has to do with bean scoping.
+If `bean()` would return T, and we would capture that in a variable, that variable would hold the same bean reference each time it is used, even when the bean would have non-singleton scope.
+By returning a function, we make sure that a bean lookup is performed every time a bean is referenced, and instantiate a new instance if required.
+Note that the `singleton()` convenience method does return `T`, because it *can* refer to the same bean instance each time it is referenced.
 
 ## Configuration composition
 

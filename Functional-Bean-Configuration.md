@@ -12,9 +12,9 @@ In its simplest form, a functional configuration will look something like the fo
 
 ```scala
 class PersonConfiguration extends FunctionalConfiguration {
-	bean() {
-    	new Person("John", "Doe")
-	}
+    bean() {
+        new Person("John", "Doe")
+    }
 }
 ```
 
@@ -23,10 +23,10 @@ The preceding configuration is exactly equivalent to the following Spring XML:
 
 ```xml
 <beans>
-	<bean class="Person">
-	    <constructor-arg value="John"/>
-	    <constructor-arg value="Doe"/>
-	</bean>
+    <bean class="Person">
+        <constructor-arg value="John"/>
+        <constructor-arg value="Doe"/>
+    </bean>
 </beans>
 ```
 
@@ -34,9 +34,9 @@ Of course, you can also register a bean under a specific name, provide aliases, 
 
 ```scala
 class PersonConfiguration extends FunctionalConfiguration {
-	bean("john", aliases = Seq("doe"), scope = BeanDefinition.SCOPE_PROTOTYPE) {
-    	new Person("John", "Doe")
-	}
+    bean("john", aliases = Seq("doe"), scope = BeanDefinition.SCOPE_PROTOTYPE) {
+        new Person("John", "Doe")
+    }
 }
 ```
 
@@ -49,9 +49,9 @@ and `@Configuration` classes are used for the `AnnotationConfigApplicationContex
 
 ```scala
 object PersonConfigurationDriver extends App {
-	val applicationContext = new FunctionalConfigApplicationContext(classOf[PersonConfiguration])
-	val john = applicationContext.getBean(classOf[Person])
-	println(john.firstName)
+    val applicationContext = new FunctionalConfigApplicationContext(classOf[PersonConfiguration])
+    val john = applicationContext.getBean(classOf[Person])
+    println(john.firstName)
 }
 ```
 

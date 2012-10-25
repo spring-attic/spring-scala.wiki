@@ -8,7 +8,7 @@ For example, this class:
 
 ```scala
 class Person(val firstName: String, val lastName: String) {
-	var middleName: String =  _
+    var middleName: String =  _
 }
 ```
 
@@ -16,30 +16,30 @@ will look like this from the perspective of Java:
 
 ```java
 public class JavaPerson {
-	private final String firstName;
-	private String middleName;
-	private final String lastName;
+    private final String firstName;
+    private String middleName;
+    private final String lastName;
 
-	public JavaPerson(String firstName, String lastName) {
-		this.firstName = firstName;
-		this.lastName = lastName;
-	}
+    public JavaPerson(String firstName, String lastName) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+    }
 
-	public String firstName() {
-		return firstName;
-	}
+    public String firstName() {
+        return firstName;
+    }
 
-	public String lastName() {
-		return lastName;
-	}
+    public String lastName() {
+        return lastName;
+    }
 
-	public String middleName() {
-		return middleName;
-	}
+    public String middleName() {
+        return middleName;
+    }
 
-	public void middleName_$eq(String middleName) {
-		this.middleName = middleName;
-	}
+    public void middleName_$eq(String middleName) {
+        this.middleName = middleName;
+    }
 }
 ```
 
@@ -86,7 +86,7 @@ For example, the following class:
 
 ```scala
 class Person(val firstName: String, val lastName: String) {
-	@BeanProperty var middleName: String =  _
+    @BeanProperty var middleName: String =  _
 }
 ```
 
@@ -94,38 +94,38 @@ will look like this from the perspective of Java:
 
 ```java
 public class JavaPerson {
-	private final String firstName;
-	private String middleName;
-	private final String lastName;
+    private final String firstName;
+    private String middleName;
+    private final String lastName;
 
-	public JavaPerson(String firstName, String lastName) {
-		this.firstName = firstName;
-		this.lastName = lastName;
-	}
+    public JavaPerson(String firstName, String lastName) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+    }
 
-	public String firstName() {
-		return firstName;
-	}
+    public String firstName() {
+        return firstName;
+    }
 
-	public String lastName() {
-		return lastName;
-	}
+    public String lastName() {
+        return lastName;
+    }
 
-	public String middleName() {
-		return middleName;
-	}
+    public String middleName() {
+        return middleName;
+    }
 
-	public void middleName_$eq(String middleName) {
-		this.middleName = middleName;
-	}
-	
-	public String getMiddleName() {
-		return middleName;
-	}
-	
-	public void setMiddleName(String middleName) {
-		this.middleName = middleName;
-	}
+    public void middleName_$eq(String middleName) {
+        this.middleName = middleName;
+    }
+    
+    public String getMiddleName() {
+        return middleName;
+    }
+    
+    public void setMiddleName(String middleName) {
+        this.middleName = middleName;
+    }
 }
 ```
 
@@ -151,7 +151,7 @@ For instance, we can wire up the following class:
 
 ```scala
 class Person(val firstName: String, val lastName: String) {
-	var middleName: String =  _
+    var middleName: String =  _
 }
 ```
 

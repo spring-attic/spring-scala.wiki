@@ -8,14 +8,18 @@ This approach is similar to using  [@Configuration](http://static.springsource.o
 To create a functional Spring configuration, you simply have to mix in the `FunctionalConfiguration` trait into your configuration class.
 Beans are defined by calling the `bean` method on the trait and passing on a function that creates the bean.
 
-In its simplest form, a functional configuration will look something like the following:
+Assume we have the following `Person` class:
 
 ```scala
 class Person(val firstName: String, val lastName: String) {
     var father: Person = _
     var mother: Person = _
 }
+```
 
+In its simplest form, a functional configuration will look something like the following:
+
+```scala
 class PersonConfiguration extends FunctionalConfiguration {
     bean() {
         new Person("John", "Doe")
@@ -128,7 +132,7 @@ class JohnDoeConfiguration extends PersonConfiguration {
         "John"
     }
     val lastName = singleton() {
-        "John"
+        "Doe"
     }
 }
 ```
@@ -149,7 +153,7 @@ trait LastNameConfig extends FunctionalConfiguration {
     }
 }
 
-class JohnDoeConfigurationval config = new FirstNameConfig with LastNameConfig {
+class JohnDoeConfiguration extends FirstNameConfig with LastNameConfig {
     val john = bean() {
         new Person(firstName(), lastName())
     }
@@ -242,23 +246,22 @@ You can wrap any bean definition in a `profile` block, thus making sure that tho
 
 ```scala
 class DataSourceConfiguration extends FunctionalConfiguration {
-
-	profile("dev") {
-		bean("dataSource") {
-			val dataSource = new BasicDataSource()
-			...
-			dataSource
-    } destroy {
-      _.close()
-		}
-  }
-	profile("prod") {
-		bean("dataSource") {
-			val dataSource = new OracleDataSource()
-			...
-			dataSource
+    profile("dev") {
+        bean("dataSource") {
+            val dataSource = new BasicDataSource()
+            // Set up properties
+            dataSource
+        } destroy {
+            _.close()
+        }
     }
-  }
+    profile("prod") {
+        bean("dataSource") {
+            val dataSource = new OracleDataSource()
+            ...
+            dataSource
+        }
+    }
 }
 ```
 

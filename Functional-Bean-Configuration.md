@@ -1,6 +1,6 @@
 #Functional Bean Configuration
 
-As an alternative to defining beans in [XML](wiki/Defining-Scala-Beans-in-Spring-XML), Spring Scala offers an alternative that uses Scala classes instead of XML files to configure your Spring beans.
+In addition to defining beans in [XML](wiki/Defining-Scala-Beans-in-Spring-XML), Spring Scala offers an alternative that uses Scala classes instead of XML files to configure your Spring beans.
 This approach is similar to using  [@Configuration](http://static.springsource.org/spring/docs/3.1.x/spring-framework-reference/html/beans.html#beans-java-basic-concepts) in standard Spring, except that it is based on functions rather than annotations.
 
 ## Defining beans using `FunctionalConfiguration`
@@ -12,8 +12,8 @@ In its simplest form, a functional configuration will look something like the fo
 
 ```scala
 class Person(val firstName: String, val lastName: String) {
-	var father: Person = _
-	var mother: Person = _
+    var father: Person = _
+    var mother: Person = _
 }
 
 class PersonConfiguration extends FunctionalConfiguration {
@@ -50,7 +50,7 @@ This configuration will register a Person under the names "john" and "doe", and 
 ### FunctionalConfigApplicationContext
 
 In much the same way that Spring XML files are used as input when instantiating a `ClassPathXmlApplicationContext`
-and `@Configuration` classes are used for the `AnnotationConfigApplicationContext`, a `FunctionalConfiguration` can be used as input when instantiating an FunctionalConfigApplicationContext:
+and `@Configuration` classes are used for the `AnnotationConfigApplicationContext`, a `FunctionalConfiguration` can be used as input when instantiating an `FunctionalConfigApplicationContext`:
 
 ```scala
 object PersonConfigurationDriver extends App {
@@ -112,8 +112,154 @@ Note that the `singleton()` convenience method does return `T`, because it *can*
 
 ## Configuration composition
 
+Because functional configurations are just Scala classes, you can use inheritance, abstract classes, etc. to compose a configuration out of multiple classes:
+
+```scala
+abstract class PersonConfiguration extends FunctionalConfiguration {
+    val firstName: String
+    val lastName: String
+    bean() {
+        new Person(firstName, lastName)
+    }
+}
+
+class JohnDoeConfiguration extends PersonConfiguration {
+    val firstName = singleton() {
+        "John"
+    }
+    val lastName = singleton() {
+        "John"
+    }
+}
+```
+
+You can also use traits, but be careful to mark any `BeanLookupFunction` fields as *lazy*.
+Otherwise, they will not be properly initialized, and you will get an exception:
+
+```scala
+trait FirstNameConfig extends FunctionalConfiguration {
+    lazy val firstName = bean() {
+        "John"
+    }
+}
+
+trait LastNameConfig extends FunctionalConfiguration {
+    lazy val lastName = bean() {
+        "Doe"
+    }
+}
+
+class JohnDoeConfigurationval config = new FirstNameConfig with LastNameConfig {
+    val john = bean() {
+        new Person(firstName(), lastName())
+    }
+}
+```
+
 ## Importing XML and `@Configuration` classes
+
+Not all of the Spring beans have to be defined in a `FunctionalConfiguration`.
+You can import Spring XML and `@Configuration` through the `importXml` and `importClass` methods respectively, and you can refer to the beans defined in these other contexts through the `getBean()` method defined on `FunctionalConfiguration`.
+
+```xml
+<beans>
+    <bean id="firstName" class="java.lang.String">
+        <constructor-arg value="John"/>
+    </bean>
+    <bean id="lastName" class="java.lang.String">
+        <constructor-arg value="Doe"/>
+    </bean>
+</beans>
+```
+
+```scala
+class PersonConfiguration extends FunctionalConfiguration {
+    importXml("classpath:/names.xml")
+
+    val john = bean() {
+        new Person(getBean("firstName"), getBean("lastName"))
+    }
+}
+```
+
+In the previous example, we imported the Spring XML file shown to give us the `firstName` and `lastName` bean definitions.
+We can do something similar for `@Configuration` classes:
+
+```java
+@Configuration
+public class NameConfiguration {
+    @Bean
+    public String firstName() {
+        return "John";
+    }
+    @Bean
+    public String lastName() {
+        return "Doe";
+    }
+}
+```
+
+```scala
+class PersonConfiguration extends FunctionalConfiguration {
+    importClass(classOf[NameConfiguration])
+
+    val john = bean() {
+        new Person(getBean("firstName"), getBean("lastName"))
+    }
+}
+```
 
 ## Registering init and destroy functions
 
+Similar to how you register init and destroy methods in Spring XML, you can register init and destroy functions in a `FunctionalConfiguration`.
+Both the init and destroy functions are defined as `T => Unit`, where `T` stands for the type of the bean registered.
+Essentially, this means that the registered bean is passed on as a parameter to the init and destroy function.
+
+For example, this is how you would typically register a Commons DBCP datasource in a functional configuration:
+
+```scala
+class DataSourceConfiguration extends FunctionalConfiguration {
+    val dataSource = bean("dataSource") {
+        val dataSource = new BasicDataSource()
+        dataSource.setDriverClassName("com.mysql.jdbc.Driver")
+        dataSource.setUrl("jdbc:mysql://localhost/mydb")
+        dataSource.setUsername("foo")
+        dataSource.setPassword("bar")
+        dataSource
+    } destroy {
+        _.close()
+    }
+}
+```
+
+In the above example, we define a `dataSource` bean and set it up with all required properties.
+We could have done this initialization in the `init` function instead.
+In the `destroy` function, we call the `close()` method on the passed on `BasicDataSource`, thus making sure that the connection is closed when the application context is shut down, so that there are no connection leaks.
+
 ## Bean Profiles
+
+You can wrap any bean definition in a `profile` block, thus making sure that those beans are registered only when that profile is active:
+
+```scala
+class DataSourceConfiguration extends FunctionalConfiguration {
+
+	profile("dev") {
+		bean("dataSource") {
+			val dataSource = new BasicDataSource()
+			...
+			dataSource
+    } destroy {
+      _.close()
+		}
+  }
+	profile("prod") {
+		bean("dataSource") {
+			val dataSource = new OracleDataSource()
+			...
+			dataSource
+    }
+  }
+}
+```
+
+In the above example, the `BasicDataSource` will be registered when the `dev` profile is active; the `OracleDataSource` is registered when `prod` is active.

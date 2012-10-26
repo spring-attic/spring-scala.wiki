@@ -1,6 +1,6 @@
 #Functional Bean Configuration
 
-In addition to defining beans in [XML](wiki/Defining-Scala-Beans-in-Spring-XML), Spring Scala offers an alternative that uses Scala classes instead of XML files to configure your Spring beans.
+In addition to defining beans in [XML](Defining-Scala-Beans-in-Spring-XML), Spring Scala offers an alternative that uses Scala classes instead of XML files to configure your Spring beans.
 This approach is similar to using  [@Configuration](http://static.springsource.org/spring/docs/3.1.x/spring-framework-reference/html/beans.html#beans-java-basic-concepts) in standard Spring, except that it is based on functions rather than annotations.
 
 ## Defining beans using `FunctionalConfiguration`

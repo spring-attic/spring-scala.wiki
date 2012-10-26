@@ -258,7 +258,7 @@ class DataSourceConfiguration extends FunctionalConfiguration {
     profile("prod") {
         bean("dataSource") {
             val dataSource = new OracleDataSource()
-            ...
+            // Set up properties
             dataSource
         }
     }

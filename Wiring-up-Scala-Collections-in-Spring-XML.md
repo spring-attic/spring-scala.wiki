@@ -48,7 +48,7 @@ can be wired up as follows:
         </list>
     </constructor-arg>
 </bean>
-````
+```
 
 Behind the curtains, the `ScalaCollectionEditor` in Spring Scala will convert the `<list>` (effectively a `java.util.List`) and convert it to a Scala `Seq`.
     

@@ -169,7 +169,7 @@ Because the use of Spring Scala, the Spring container will support the Scala pro
 # Summary
 
 In summary, the *preferred way* of wiring up Scala classes in Spring XML is to use *constructor injection* in combination with vals.
-If *property injection* is required, use *Spring Scala* to enable support for Scala setters.
+If *property injection* is required, use *Spring Scala* to enable support for Scala setters (requires Spring 3.2+).
 If Spring Scala cannot be used, use `@BeanProperty`.
 
 Finally, you can also use [Function Bean Configuration](Functional-Bean-Configuration) to define your beans in Scala code rather than XML.

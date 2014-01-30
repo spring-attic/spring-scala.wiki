@@ -54,11 +54,11 @@ This configuration will register a Person under the names "john" and "doe", and 
 ### FunctionalConfigApplicationContext
 
 In much the same way that Spring XML files are used as input when instantiating a `ClassPathXmlApplicationContext`
-and `@Configuration` classes are used for the `AnnotationConfigApplicationContext`, a `FunctionalConfiguration` can be used as input when instantiating an `FunctionalConfigApplicationContext`:
+and `@Configuration` classes are used for the `AnnotationConfigApplicationContext`, a `FunctionalConfiguration` can be used as input of `FunctionalConfigApplicationContext` companion object:
 
 ```scala
 object PersonConfigurationDriver extends App {
-    val applicationContext = new FunctionalConfigApplicationContext(classOf[PersonConfiguration])
+    val applicationContext = FunctionalConfigApplicationContext(classOf[PersonConfiguration])
     val john = applicationContext.getBean(classOf[Person])
     println(john.firstName)
 }

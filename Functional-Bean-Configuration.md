@@ -58,7 +58,7 @@ and `@Configuration` classes are used for the `AnnotationConfigApplicationContex
 
 ```scala
 object PersonConfigurationDriver extends App {
-    val applicationContext = FunctionalConfigApplicationContext(classOf[PersonConfiguration])
+    val applicationContext = FunctionalConfigApplicationContext[PersonConfiguration]
     val john = applicationContext.getBean(classOf[Person])
     println(john.firstName)
 }

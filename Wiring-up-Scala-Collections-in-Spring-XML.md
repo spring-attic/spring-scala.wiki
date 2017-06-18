@@ -1,4 +1,4 @@
-#Wiring up Scala Collections in Spring XML
+# Wiring up Scala Collections in Spring XML
 
 Though you can use Java collections in Scala, it makes more sense to use the richer collections API defined in the Scala Class Library.
 Not only does this API define a wide variety of collections, it also contains both mutable and immutable variants.
